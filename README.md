@@ -1,22 +1,32 @@
-# PL-900 Revision Hub (December 2026 syllabus)
+# PL-900 Interactive Revision Hub
 
-## Run
-Extract every file into one folder and in VS Code run:
+A browser-based PL-900 revision guide built with Streamlit, using original study material aligned to the objectives dated 18 December 2026.
 
-    py pl900_unified_2026.py
+## Features
+- Study notes across five topic groups
+- 44 flashcards with learnt/review-again controls
+- 166 practice questions: 34 applied questions and 132 concept-recognition drills
+- Practice mode with instant feedback and mock exams with results at the end
+- Session-based progress tracking, with JSON download and restore
 
-Do not rename or delete the three supporting Python modules.
+## Run locally
+Install Python, then from the folder containing these files run:
 
-## Included
-- 166 practice items across all five current PL-900 objective groups.
-- 34 independently written applied/scenario multiple-choice questions.
-- 132 additional concept-recognition drills (three variants for each of 44 concepts). These repeat concepts intentionally and are **not** 132 unique business scenarios.
-- 44 flashcards, objective-by-objective revision notes, instant feedback, select-two questions, mock-mode scoring and saved progress.
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Important limitations
-This is an independent learning aid, not an official Microsoft examination or an exhaustive replacement for training. Microsoft can assess related topics beyond its published bullet list. The extra concept-recognition questions are less representative of real exams than the applied questions. Use the official study guide and Microsoft practice assessment as well.
+## Publish online
+1. Upload `app.py`, `requirements.txt`, `pl900_cards.py`, `pl900_mcq_bank_2026.py`, and `pl900_notes_2026.py` to the **root** of your GitHub repository. Replace the existing README with this one. Keep the original `pl900_unified_2026.py` only if you also want the desktop version.
+2. Commit the changes.
+3. Visit https://share.streamlit.io/ and sign in with GitHub.
+4. Select **Create app**, choose your repository and branch, set the main file path to `app.py`, and deploy.
+5. Open the generated app link and test the notes, flashcards and a short quiz. Add that link to this README.
 
-Official exam objectives (skills measured as of 18 December 2026):
-https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+## Progress and limitations
+Progress is stored only for the current browser session, not in a database. Download the JSON progress file and restore it on a later visit if needed. Other visitors have separate sessions. A full browser refresh or inactive-session reset may lose unsaved progress.
 
-Your local progress is stored in your home directory; it is not uploaded to GitHub with these files.
+The 132 concept-recognition questions intentionally repeat 44 concepts in three forms and are not 132 unique scenarios. This independent learning aid is not an official Microsoft examination or a substitute for Microsoft Learn.
+
+Official study guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
